@@ -8,7 +8,7 @@ A live switchboard for the MikoPBX admin panel. It shows every current call as t
 
 Needs MikoPBX 2026.1.223 or newer.
 
-**Beta:** tested with a simulated Asterisk only, not yet on a real PBX. Try it on a test system first.
+**Beta:** tried on one real PBX so far. Try it on a test system first.
 
 ## Install
 

@@ -2,7 +2,7 @@
   "developer": "ModuleCallControl",
   "moduleUniqueID": "ModuleCallControl",
   "support_email": "",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "min_pbx_version": "2026.1.223",
   "module_type": "call_feature"
 }

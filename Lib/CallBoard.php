@@ -169,7 +169,9 @@ final class CallBoard
         $time  = strtotime($since);
 
         return [
-            'id'          => (string)$row['UNIQUEID'],
+            // The id is part of a REST address, and UNIQUEID may contain a channel name: "..._PJSIP/201-00000107".
+            // The web server decodes %2F before routing, so a slash never reaches the action.
+            'id'          => (string)preg_replace('/[^A-Za-z0-9._-]/', '-', (string)$row['UNIQUEID']),
             'state'       => $state,
             'seconds'     => $time === false ? 0 : max(0, $this->now - $time),
             'src'         => $src,

@@ -256,6 +256,17 @@ namespace {
     $ami->answer = 'Error';
     check('Asterisk refuses', '502 ErrorAsterisk', refusal(fn() => $main->transfer('a.1_x', 'src', '102', 'u')));
 
+    // A real PBX puts the channel name into UNIQUEID. The core routes on the decoded path with [^/:]+ as the id.
+    CDRDatabaseProvider::$rows[0]['UNIQUEID'] = 'mikopbx-1798731437.280_MNR018_PJSIP/201-00000107';
+    [$main, $ami] = $start();
+    $id = $main->getBoard()['calls'][0]['id'];
+    check('id fits in a REST address', 1, preg_match('~^[^/:]+$~D', rawurldecode(rawurlencode($id))));
+    check('id needs no encoding', $id, rawurlencode($id));
+    check('listen by that id', ['status' => 'ringing'], $main->monitor($id, 'listen', '100', 'u'));
+    check('join by that id', ['status' => 'ringing'], $main->monitor($id, 'join', '100', 'u'));
+    $main->transfer($id, 'src', '102', 'u');
+    check('transfer by that id', 'BlindTransfer', end($ami->sent)[0]);
+
     echo "$passed passed, $failed failed\n";
     exit($failed === 0 ? 0 : 1);
 }
