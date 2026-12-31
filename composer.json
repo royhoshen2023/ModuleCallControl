@@ -1,0 +1,16 @@
+{
+  "name": "mikopbx/modulecallcontrol",
+  "description": "Visual switchboard for MikoPBX: watch live calls, listen in, join and transfer",
+  "type": "application",
+  "license": "GPL-3.0-or-later",
+  "require": {
+    "php": "^8.4",
+    "ext-json": "*",
+    "ext-phalcon": "^5.9.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Modules\\ModuleCallControl\\": "/"
+    }
+  }
+}

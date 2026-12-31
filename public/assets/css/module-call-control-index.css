@@ -1,0 +1,248 @@
+#call-control {
+    --cc-talking: #1a9c3a;
+    --cc-ringing: #d9730d;
+    --cc-waiting: #6b7785;
+    --cc-supervisor: #6435c9;
+    --cc-line: #dededf;
+    --cc-muted: #5f6b76;
+    color: #1b1c1d;
+}
+
+#call-control .cc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em 2em;
+    margin-bottom: 1.25em;
+}
+
+#call-control .cc-title { margin: 0; }
+
+#call-control .cc-count {
+    margin-left: .35em;
+    color: var(--cc-muted);
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+#call-control .cc-my-phone {
+    display: flex;
+    align-items: center;
+    gap: .75em;
+}
+
+#call-control .cc-my-phone label { font-weight: bold; white-space: nowrap; }
+#call-control .cc-my-phone .ui.dropdown { min-width: 16em; }
+
+#call-control .cc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19em;
+    gap: 2em;
+    align-items: start;
+}
+
+/* A call: two people joined by a cable, supervisors hang from it */
+
+#call-control .cc-call {
+    padding: 1.25em;
+    border: 1px solid var(--cc-line);
+    border-radius: 6px;
+    background: #fff;
+}
+
+#call-control .cc-call + .cc-call { margin-top: 1em; }
+#call-control .cc-talking { --cc-state: var(--cc-talking); }
+#call-control .cc-ringing { --cc-state: var(--cc-ringing); }
+#call-control .cc-waiting { --cc-state: var(--cc-waiting); }
+
+#call-control .cc-line {
+    display: grid;
+    grid-template-columns: minmax(0, 13em) minmax(7em, 1fr) minmax(0, 13em);
+    align-items: center;
+}
+
+#call-control .cc-party {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    min-width: 0;
+    padding: .7em .8em;
+    border: 2px solid var(--cc-state);
+    border-radius: 6px;
+    background: #fff;
+}
+
+#call-control .cc-party[draggable=true] { cursor: grab; }
+#call-control .cc-party[draggable=true]:hover { background: #f3faf5; }
+#call-control .cc-party.cc-dragging { opacity: .45; }
+#call-control .cc-party .icon { flex: none; margin: 0; color: var(--cc-state); }
+#call-control .cc-party-text { min-width: 0; line-height: 1.3; }
+
+#call-control .cc-party-text strong,
+#call-control .cc-party-text span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#call-control .cc-party-text span { color: var(--cc-muted); font-size: .9em; }
+
+#call-control .cc-cable {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .9em;
+    line-height: 1.2;
+}
+
+#call-control .cc-cable::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--cc-state);
+}
+
+#call-control .cc-ringing .cc-cable::before,
+#call-control .cc-waiting .cc-cable::before {
+    background: repeating-linear-gradient(90deg, var(--cc-state) 0 6px, transparent 6px 12px);
+}
+
+#call-control .cc-ringing .cc-cable::before {
+    background-size: 12px 2px;
+    animation: cc-ring .6s linear infinite;
+}
+
+@keyframes cc-ring { to { background-position: 12px 0; } }
+
+#call-control .cc-state { color: var(--cc-state); font-size: .9em; font-weight: bold; }
+#call-control .cc-timer { font-variant-numeric: tabular-nums; }
+
+#call-control .cc-supervisor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#call-control .cc-supervisor::before {
+    content: '';
+    height: 1.1em;
+    border-left: 2px dashed var(--cc-supervisor);
+}
+
+#call-control .cc-supervisor.cc-join::before { border-left-style: solid; }
+
+#call-control .cc-chip {
+    padding: .35em .8em;
+    border: 2px dashed var(--cc-supervisor);
+    border-radius: 6px;
+    color: var(--cc-supervisor);
+    font-weight: bold;
+}
+
+#call-control .cc-join .cc-chip { border-style: solid; }
+
+#call-control .cc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5em;
+    margin-top: 1.1em;
+}
+
+#call-control .cc-actions .ui.button { margin: 0; }
+
+#call-control .cc-actions .ui.button.cc-active {
+    opacity: 1 !important;
+    color: var(--cc-supervisor) !important;
+    box-shadow: 0 0 0 2px var(--cc-supervisor) inset !important;
+}
+
+#call-control .cc-loading { color: var(--cc-muted); }
+
+#call-control .cc-empty {
+    display: grid;
+    gap: .35em;
+    padding: 4em 1.5em;
+    border: 1px dashed #c4c9ce;
+    border-radius: 6px;
+    text-align: center;
+}
+
+#call-control .cc-empty strong { font-size: 1.15em; }
+#call-control .cc-empty span { color: var(--cc-muted); }
+
+/* Phones: the places a person can be dropped on */
+
+#call-control .cc-panel h4 { margin: 0 0 .35em; }
+#call-control .cc-panel #cc-destinations-section { margin-top: 1.75em; }
+#call-control .cc-hint { margin: 0 0 .9em; color: var(--cc-muted); }
+
+#call-control .cc-tiles {
+    display: grid;
+    gap: .4em;
+    margin-top: .75em;
+}
+
+#call-control .cc-tile {
+    padding: .5em .75em .5em 2em;
+    position: relative;
+    border: 1px solid var(--cc-line);
+    border-radius: 6px;
+    background: #fff;
+    line-height: 1.35;
+}
+
+#call-control .cc-tile strong { display: block; overflow-wrap: anywhere; }
+#call-control .cc-tile-info { color: var(--cc-muted); font-size: .9em; }
+
+#call-control .cc-tile::before {
+    content: '';
+    position: absolute;
+    top: 1em;
+    left: .75em;
+    width: .6em;
+    height: .6em;
+    border-radius: 50%;
+    background: var(--cc-waiting);
+}
+
+#call-control .cc-is-idle::before { background: #fff; box-shadow: 0 0 0 2px var(--cc-talking) inset; }
+#call-control .cc-is-busy::before { background: var(--cc-talking); }
+#call-control .cc-is-ringing::before { background: var(--cc-ringing); }
+#call-control .cc-is-offline { background: #f7f7f8; }
+#call-control .cc-is-offline::before { background: #c4c9ce; }
+#call-control .cc-is-service::before { border-radius: 1px; }
+
+#call-control.cc-drag-active .cc-tile:not(.cc-is-offline) { border: 1px dashed var(--cc-supervisor); }
+#call-control.cc-drag-active .cc-is-offline { opacity: .5; }
+#call-control .cc-tile.cc-drop { background: #f1ecfb; box-shadow: 0 0 0 2px var(--cc-supervisor); }
+
+/* Transfer window */
+
+#cc-transfer-modal .cc-fieldset { margin: 0 0 1.25em; padding: 0; border: 0; }
+#cc-transfer-modal .cc-fieldset legend { margin-bottom: .4em; font-weight: bold; }
+#cc-transfer-modal .cc-choice { display: flex; align-items: center; gap: .6em; padding: .35em 0; cursor: pointer; }
+#cc-transfer-modal .cc-choice span { overflow-wrap: anywhere; }
+#cc-transfer-modal .cc-effect { min-height: 3em; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+    #call-control .cc-layout { grid-template-columns: minmax(0, 1fr); }
+    #call-control .cc-tiles { grid-template-columns: repeat(auto-fill, minmax(13em, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    #call-control .cc-line { grid-template-columns: minmax(0, 1fr); }
+    #call-control .cc-cable { flex-direction: row; justify-content: center; gap: 1.5em; padding: .7em 0; }
+    #call-control .cc-cable::before { top: 0; bottom: 0; left: 50%; right: auto; width: 2px; height: auto; margin: 0; background: var(--cc-state); }
+    #call-control .cc-my-phone { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #call-control .cc-ringing .cc-cable::before { animation: none; }
+}
