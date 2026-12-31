@@ -8,9 +8,11 @@ A live switchboard for the MikoPBX admin panel. It shows every current call as t
 
 Needs MikoPBX 2026.1.223 or newer.
 
+**Beta:** tested with a simulated Asterisk only, not yet on a real PBX. Try it on a test system first.
+
 ## Install
 
-1. In MikoPBX, open **Modules** and upload `ModuleCallControl-1.0.0.zip`.
+1. In MikoPBX, open **Modules** and upload the `ModuleCallControl-….zip` file from the [releases page](https://github.com/royhoshen2023/ModuleCallControl/releases). Do not use GitHub's "Source code" archives: MikoPBX cannot install them.
 2. Switch the module on.
 3. Open **Call Control** in the menu and choose your extension under **My phone**. The browser remembers it.
 
